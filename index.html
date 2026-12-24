@@ -3,21 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>The Egg Store · Walkable 3D scene</title>
+<title>The Egg Store · Hatch a free mascot for your brand</title>
+<meta name="description" content="Hatch a free mascot for your brand. Walk into a cozy 3D egg shop, answer four fun questions and get a character with its own personality, slogan and share card.">
+<link rel="canonical" href="https://the-egg-shop.vercel.app/">
+<meta name="theme-color" content="#bcdc8f">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="icons/favicon-96.png" sizes="96x96">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Egg Store">
+<meta property="og:title" content="Give your brand a face.">
+<meta property="og:description" content="Pick an egg, answer four fun questions and hatch a mascot for your brand. Free every day.">
+<meta property="og:url" content="https://the-egg-shop.vercel.app/">
+<meta property="og:image" content="https://the-egg-shop.vercel.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A cozy egg shop in a sunny meadow with an orange lion-dog shopkeeper and three small mascots">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@tiffuixdesigner">
+<meta name="twitter:title" content="Give your brand a face.">
+<meta name="twitter:description" content="Pick an egg, answer four fun questions and hatch a mascot for your brand. Free every day.">
+<meta name="twitter:image" content="https://the-egg-shop.vercel.app/og.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"The Egg Store","alternateName":"The Egg Shop","url":"https://the-egg-shop.vercel.app/","image":"https://the-egg-shop.vercel.app/og.jpg","description":"Hatch a free mascot for your brand. Walk into a cozy 3D egg shop, answer four fun questions and get a character with its own personality, slogan and share card.","applicationCategory":"DesignApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript and WebGL","inLanguage":"en",
+"offers":[{"@type":"Offer","name":"3 free eggs a day","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Egg pack, 10 hatches","price":"3","priceCurrency":"USD"}],
+"creator":{"@type":"Organization","name":"Tetta Creative Studio","url":"https://tetta.space/"}}
+</script>
 <meta name="claude:search" content="A cozy 3D mascot maker game, The Egg Store: walk around a meadow stall where Bính Nghê the orange lion-dog shopkeeper greets you, roll an egg down a dirt road while you describe your brand and answer four personality questions, then watch the egg crack open in light and confetti to hatch a random brand mascot. A storybook journal shows its personality card with a slogan, sliders and a share card to download. Hatched mascots live in the garden, where you can pet them and go fishing by the river.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 html,body{margin:0;height:100%;overflow:hidden;background:#bcdc8f;font-family:Nunito,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;filter:saturate(1.14) brightness(1.04) contrast(.97)}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 #loading{position:fixed;inset:0;display:grid;place-items:center;color:#8a5a30;font:700 20px Fredoka,Nunito,sans-serif;background:#bcdc8f;transition:opacity .6s}
 #loading.done{opacity:0;pointer-events:none}
 
 .card{background:linear-gradient(#fffaf1,#fbefdc);border:4px solid #c98a56;border-radius:20px;box-shadow:inset 0 0 0 3px #fff6e8,0 8px 18px rgba(110,70,30,.22);color:#4a3a30}
 #hud{position:fixed;left:18px;top:18px;padding:12px 18px 12px 16px;display:flex;align-items:center;gap:12px;user-select:none}
 #hud .egg{width:30px;height:38px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 35% 30%,#fff 0 18%,#ffe2a6 19% 60%,#f3b04a 100%);border:3px solid #c98a56}
-#hud h1{margin:0;font:700 18px/1.1 Fredoka,Nunito,sans-serif;color:#5b3a1e}
+#hud b{margin:0;font:700 18px/1.1 Fredoka,Nunito,sans-serif;color:#5b3a1e}
 #hud p{margin:3px 0 0;font-size:13px;font-weight:700;color:#8c7a6c}
 kbd{display:inline-block;min-width:20px;padding:0 5px;border:2px solid #c9b8a8;border-bottom-width:3px;border-radius:6px;background:#fff;font:800 11px/16px Nunito,sans-serif;text-align:center;color:#6b5546}
 
@@ -173,6 +200,9 @@ body.s2 #quiz{display:flex}
 @media (prefers-reduced-motion:reduce){#dapple{animation:none}}
 @keyframes rays{from{transform:translateX(-30px);opacity:.38}to{transform:translateX(30px);opacity:.58}}
 @media (prefers-reduced-motion:reduce){#rays{animation:none}}
+/* phones: full-screen blend modes and blurs over a moving canvas cost more than the scene itself, so the sunlight is one plain gradient there */
+body.lite #rays,body.lite #dapple{display:none}
+body.lite #sun{mix-blend-mode:normal;background:radial-gradient(ellipse 95% 60% at 0% -6%,rgba(255,240,196,.42),rgba(255,240,196,0) 72%)}
 #hud,#hint,#dialog,#pad{z-index:2}
 #dialog{z-index:4}
 #hud,#hint{display:none}
@@ -369,7 +399,9 @@ body.jopen #coffeeGo,body.modal #coffeeGo{pointer-events:none}
 .fnote2{margin:8px 0 4px;color:#8a8a8a;font:400 12.5px/1.4 'Be Vietnam Pro',sans-serif}
 #brandF>.qb.wide{margin-top:12px;flex:none}
 #brandF>.fnote{flex:none}
-@media (max-width:760px){.frow{grid-template-columns:1fr;gap:0}.up{margin-left:0}}
+#brandF>#bLucky{margin-top:10px;height:46px;font-size:15px}
+@media (max-width:760px){body.s2 #quiz:has(#brandF){max-height:min(74vh,620px)}#brandF>#bLucky{margin-top:8px;height:42px;font-size:14px}#brandF>.fnote{margin-top:10px}}
+@media (max-width:760px){.frow{gap:8px}#brandF textarea.fin{height:104px}.up{margin-left:0}}
 /* "something else" answer */
 .opt.other{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-height:0;padding:10px 16px 10px 10px;cursor:text}
 .opt.other .oh{display:flex;align-items:center;gap:8px}
@@ -479,6 +511,19 @@ body.jopen #coffeeGo,body.modal #coffeeGo{pointer-events:none}
 .kmsg{margin-top:8px;font-size:12px;line-height:1.45;color:#6b6b6b}.kmsg.err{color:#a00}.kmsg a,.kout a{color:#a00;text-decoration:underline;text-underline-offset:3px}
 .keyb .jlink{white-space:normal;text-align:center;text-wrap:balance}@media (max-width:560px){.krow .fin{font-size:16px}}
 .kout{margin:10px 0;padding:10px 14px;border:1.5px solid #a00;border-radius:12px;background:#fff;font-size:13px;line-height:1.5}
+.pg.l:has(.cbox){position:relative}
+.cbox{position:relative;max-width:360px;margin:0 auto;width:100%}
+.cbox .nestbox{width:min(228px,62%);margin:4px auto 20px}
+.cbox .inc{margin-bottom:0}
+.tray{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;padding:9px 12px 8px;border:2px solid #6e4121;border-radius:14px;background:#e9d3a6;box-shadow:0 4px 0 #6e4121}
+.tray i{aspect-ratio:.78;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#d6bb85;box-shadow:inset 0 2px 3px #6e412140}
+.tray i.in{background:radial-gradient(circle at 34% 28%,#fff 0 12%,transparent 34%),var(--c);box-shadow:0 0 0 1.5px #6e4121;animation:eggin .45s cubic-bezier(.3,1.8,.5,1) var(--d) both}
+@keyframes eggin{from{transform:translateY(-16px) scale(.3);opacity:0}}
+.bits{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.bits i{position:absolute;width:7px;height:13px;border-radius:2px;transform:rotate(var(--r));animation:bitin .9s cubic-bezier(.2,.8,.4,1) var(--d) both}
+@keyframes bitin{from{transform:translateY(-120px) rotate(0);opacity:0}}
+@media (max-width:760px){.cbox .nestbox{width:124px;margin-bottom:14px}.cbox .lab,.cbox .inc{display:none}}
+@media (prefers-reduced-motion:reduce){.tray i.in,.bits i{animation:none}}
 .kcode{display:flex;align-items:center;gap:10px;margin-top:8px;padding:12px 14px;border:1.5px dashed #6e4121;border-radius:14px;background:#fffaf0}
 .kcode code{flex:1;min-width:0;font:600 13px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#3a2418;overflow-wrap:anywhere}
 .kwait{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:14px}.kwait i{width:20px;height:20px;border-radius:50%;border:3px solid #ecd17a;border-top-color:#a00;animation:kspin .9s linear infinite}@keyframes kspin{to{rotate:360deg}}
@@ -505,7 +550,7 @@ body.jopen #coffeeGo,body.modal #coffeeGo{pointer-events:none}
 #catch small{display:block;margin:6px 0 14px;color:#6b6b6b;font-size:13px}
 #catch .cbt{display:flex;justify-content:center;gap:10px}
 #catch .crr.jk{background:#e6dcc4}
-.fdex{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.fdex{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
 .fdex i{aspect-ratio:1;border-radius:9px;background:#efe6d2;overflow:hidden}.fdex u{display:block;height:100%;background:center/78% no-repeat;filter:brightness(0) opacity(.16)}
 .fdex i.got u{filter:none}.fdex i.got{box-shadow:inset 0 0 0 1.5px #d8c7a4}
 body.jopen #act,body.jopen #pals,body.jopen #catch,body.s2 #act,body.s2 #pals,body.s2 #catch{display:none}
@@ -524,6 +569,15 @@ body.jopen #act,body.jopen #pals,body.jopen #catch,body.s2 #act,body.s2 #pals,bo
 </style>
 </head>
 <body>
+<div class="sr">
+  <h1>The Egg Store: hatch a free mascot for your brand</h1>
+  <p>A small 3D game for founders. Tell Bính Nghê, the shopkeeper, about your online shop, studio, café or app, answer four questions about its personality, and an egg hatches into a mascot made to match. You get a character in flat, soft 3D, pixel or hand-drawn style, a personality type, a slogan and a card to download and share.</p>
+  <h2>How it works</h2>
+  <ol><li>Pick an egg at the stall.</li><li>Tell us your brand name and what you do.</li><li>Answer four quick questions, or skip them and be surprised.</li><li>Hatch your mascot and share its card.</li></ol>
+  <h2>What it costs</h2>
+  <p>Three eggs a day are free. A pack of ten more is $3, paid once, and the eggs never expire. Custom mascots drawn by Tetta start from $800.</p>
+</div>
+<noscript><p style="position:fixed;inset:0;z-index:9;display:grid;place-items:center;margin:0;padding:24px;text-align:center;background:#bcdc8f">The Egg Store is a 3D game and needs JavaScript. Turn it on and the eggs will be right here.</p></noscript>
 <canvas id="c"></canvas>
 <div id="sun"></div><div id="rays"></div><div id="dapple"></div>
 <div id="loading">Warming up the eggs…</div>
@@ -531,7 +585,7 @@ body.jopen #act,body.jopen #pals,body.jopen #catch,body.s2 #act,body.s2 #pals,bo
 <div id="hud" class="card">
   <div class="egg"></div>
   <div>
-    <h1>The Egg Store</h1>
+    <b>The Egg Store</b>
     <p class="k"><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> walk &nbsp;·&nbsp; <kbd>Shift</kbd> run &nbsp;·&nbsp; <kbd>Space</kbd> talk</p>
   </div>
 </div>
@@ -625,6 +679,7 @@ body.jopen #act,body.jopen #pals,body.jopen #catch,body.s2 #act,body.s2 #pals,bo
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { randomSpec as drawSpec, mascotCanvas as drawCanvas } from './maker.js';
 
 /* ================= mascot gallery (GPT-image art: 3 types x 4 styles x 10 colors; the hatch picks the closest cell to the quiz answers, maker.js stays as the fallback) ================= */
@@ -676,7 +731,7 @@ async function mascotCanvas(spec, size = 1024){
 function today(){ const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
 const HASH = location.hash.slice(1);
 try {
-  if (HASH === 'first-load') for (const k of ['intro', 'eggs', 'user', 'mascots', 'brand', 'fish', 'muted']) localStorage.removeItem('eggstore-' + k);
+  if (HASH === 'first-load') for (const k of ['intro', 'eggs', 'user', 'mascots', 'brand', 'fish', 'trash', 'muted']) localStorage.removeItem('eggstore-' + k);
   if (HASH === 'out-of-eggs'){ localStorage.setItem('eggstore-intro', '1'); localStorage.setItem('eggstore-eggs', JSON.stringify({day:today(), used:3, extra:0})); }
   if (HASH === 'mascot-card' || HASH === 'garden' || HASH.startsWith('m=')) localStorage.setItem('eggstore-intro', '1');
 } catch {}
@@ -705,14 +760,28 @@ const WIND = {value:0};   // shared clock for grass, flowers and water
 
 /* ================= renderer / scene ================= */
 const canvas = document.getElementById('c');
-const renderer = new THREE.WebGLRenderer({canvas, antialias:true});
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, powerPreference:'high-performance'});
 const LITE = Math.min(innerWidth, innerHeight) < 600 || matchMedia('(pointer:coarse)').matches;   // phones and tablets get a lighter scene
-renderer.setPixelRatio(Math.min(devicePixelRatio, LITE ? 1.35 : 1.5));
+document.body.classList.toggle('lite', LITE);
+let pixelRatio = Math.min(devicePixelRatio, LITE ? 1.35 : 1.5);   // drops by itself when a device can't keep up (see tune)
+renderer.setPixelRatio(pixelRatio);
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.type = LITE ? THREE.BasicShadowMap : THREE.PCFSoftShadowMap;
+if (LITE) THREE.ShaderChunk.shadowmap_pars_fragment = THREE.ShaderChunk.shadowmap_pars_fragment.replace('shadow = texture2DCompare( shadowMap, shadowCoord.xy, shadowCoord.z );', `
+      vec2 sp = shadowCoord.xy*shadowMapSize - .5, sf = fract(sp), sb = (floor(sp) + .5)/shadowMapSize, st = 1./shadowMapSize;   // four taps, blended: soft edges for a quarter of the reads
+      shadow = mix(mix(texture2DCompare(shadowMap, sb, shadowCoord.z), texture2DCompare(shadowMap, sb + vec2(st.x, 0.), shadowCoord.z), sf.x),
+                   mix(texture2DCompare(shadowMap, sb + vec2(0., st.y), shadowCoord.z), texture2DCompare(shadowMap, sb + st, shadowCoord.z), sf.x), sf.y);`);
+// the storybook color grade (saturation 1.14, brightness 1.04, contrast .97) at the end of every material
+THREE.ShaderChunk.fog_fragment += `
+  { vec3 gc = clamp(gl_FragColor.rgb, 0., 1.); gc = clamp(mix(vec3(dot(gc, vec3(.213, .715, .072))), gc, 1.14), 0., 1.); gl_FragColor.rgb = (min(gc*1.04, 1.) - .5)*.97 + .5; }
+`;
+function gradeColor(hex){   // the same grade for the plain background color
+  const c = new THREE.Color(hex), o = c.getRGB({}, THREE.SRGBColorSpace), L = o.r*.213 + o.g*.715 + o.b*.072, f = v => (Math.min(Math.min(1, Math.max(0, L + (v - L)*1.14))*1.04, 1) - .5)*.97 + .5;
+  return c.setRGB(f(o.r), f(o.g), f(o.b), THREE.SRGBColorSpace);
+}
 const scene = new THREE.Scene();
 let W = scene;   // where the world-building helpers put things
-scene.background = new THREE.Color(LOOK.fog);
+scene.background = gradeColor(LOOK.fog);
 scene.fog = new THREE.FogExp2(LOOK.fog, LOOK.fogD);
 
 const camera = new THREE.PerspectiveCamera(30, 1, 0.5, 300);
@@ -723,6 +792,7 @@ function addLights(sc){
   const l = new THREE.DirectionalLight(LOOK.sun, LOOK.sunI);
   l.castShadow = true; l.shadow.mapSize.set(LITE ? 1024 : 2048, LITE ? 1024 : 2048);
   Object.assign(l.shadow.camera, {left:-34, right:34, top:34, bottom:-34, near:1, far:90});
+  if (LITE) l.shadow.autoUpdate = false;   // phones: redrawn by sunFollow only when the view has moved on; walkers get a soft disc instead
   l.shadow.bias = -0.0005; l.shadow.intensity = .5; l.shadow.normalBias = 0.035;
   // a warm, shadowless fill from the viewer's side so fronts (the store, the cart) never sink into shade
   const f = new THREE.DirectionalLight(LOOK.fill, LOOK.fillI); f.position.set(4, 10, 18);
@@ -741,7 +811,8 @@ function softShade(m){
   m.customProgramCacheKey = () => 'softShade';
   return m;
 }
-function matte(o){ return softShade(new THREE.MeshStandardMaterial({roughness:.9, metalness:0, ...o})); }
+// phones use the cheaper matte model; next to no difference on surfaces this rough
+function matte({roughness = .9, ...o}){ return softShade(LITE ? new THREE.MeshLambertMaterial(o) : new THREE.MeshStandardMaterial({roughness, metalness:0, ...o})); }
 function mat(color, map=null, extra={}){
   const key = color + (map ? map.uuid : '') + JSON.stringify(extra);
   if (!matCache.has(key)) matCache.set(key, matte({color, map, ...extra}));
@@ -756,11 +827,13 @@ function outlineMat(color, t){
     fragmentShader:`uniform vec3 c;\n#include <fog_pars_fragment>\nvoid main(){\n  gl_FragColor = vec4(c,1.0);\n  #include <colorspace_fragment>\n  #include <fog_fragment>\n}`,
     side:THREE.BackSide, fog:true
   }));
+  olCache.get(key).userData.ol = {color, t};
   return olCache.get(key);
 }
 function sunFollow(light, target){
-  const step = 68 / 2048;
+  const step = LITE ? 68/1024*90 : 68/2048;
   const x = Math.round(target.x / step) * step, z = Math.round(target.z / step) * step;
+  if (LITE && light.userData.at !== x + ',' + z){ light.userData.at = x + ',' + z; light.shadow.needsUpdate = true; }
   light.position.set(x - 18, 25, z + 5); light.target.position.set(x, 0, z);   // from the upper left, lighting the store's front, soft shadows to the right
 }
 const darken = (hex, k=0.5) => '#' + new THREE.Color(hex).offsetHSL(0, 0.05, 0).multiplyScalar(k).getHexString();
@@ -861,6 +934,98 @@ const colliders = [];  // {x,z,r} circles or {box:[x0,z0,x1,z1]}
 const swayers = [];     // things that wiggle in the breeze
 const fadeTrees = [];
 
+/* ================= baking: thousands of little parts become a few big meshes =================
+   The world is built from small parts (every petal, plank and outline its own mesh), which is nice to write and slow to draw.
+   Parts that never move on their own are merged by material and by map tile. Color sits in the vertices, and the outline is
+   pushed out while merging. Parts that sway carry their own little push in a vertex attribute, so the wind runs on the GPU. */
+const bakeMats = new Map(), leanGeos = new Map();
+const SWAY = speed => speed ? `\n transformed += sway.xyz*sin(uTime*${speed.toFixed(2)} + sway.w);` : '';
+function bakeMat(line, map, speed){
+  const key = [line, map ? map.uuid : '', speed].join();
+  if (bakeMats.has(key)) return bakeMats.get(key);
+  let m;
+  if (line){
+    m = new THREE.ShaderMaterial({
+      uniforms:THREE.UniformsUtils.merge([THREE.UniformsLib.fog, {}]),
+      vertexShader:`attribute vec3 oc; varying vec3 vC;${speed ? ' attribute vec4 sway; uniform float uTime;' : ''}\n#include <fog_pars_vertex>\nvoid main(){ vC = oc; vec3 transformed = position;${SWAY(speed)}\n vec4 mvPosition = modelViewMatrix*vec4(transformed, 1.); gl_Position = projectionMatrix*mvPosition;\n#include <fog_vertex>\n}`,
+      fragmentShader:`varying vec3 vC;\n#include <fog_pars_fragment>\nvoid main(){\n  gl_FragColor = vec4(vC, 1.);\n  #include <colorspace_fragment>\n  #include <fog_fragment>\n}`,
+      side:THREE.BackSide, fog:true});
+    m.uniforms.uTime = WIND;
+  } else {
+    m = matte({color:'#ffffff', vertexColors:true, map});
+    if (speed){
+      const shade = m.onBeforeCompile;
+      m.onBeforeCompile = sh => { shade(sh); sh.uniforms.uTime = WIND; sh.vertexShader = 'attribute vec4 sway; uniform float uTime;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>' + SWAY(speed)); };
+      m.customProgramCacheKey = () => 'softShade-sway' + speed;
+    }
+  }
+  bakeMats.set(key, m); return m;
+}
+const tinyBall = new THREE.IcosahedronGeometry(1, 1);
+function leanGeo(geo, uv, tiny){   // shared corners, only the attributes we need, and fewer triangles for parts a few pixels wide
+  if (tiny && geo === G.sphereLo) geo = tinyBall;
+  const key = geo.uuid + (uv ? 'u' : '');
+  if (!leanGeos.has(key)){ const g = geo.clone(); for (const n of Object.keys(g.attributes)) if (n !== 'position' && n !== 'normal' && !(uv && n === 'uv')) g.deleteAttribute(n); leanGeos.set(key, mergeVertices(g, 1e-4)); }
+  return leanGeos.get(key);
+}
+const canBake = o => {
+  const m = o.material; if (!o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || Array.isArray(m)) return false;
+  if (m.userData.ol) return true;
+  return (m.isMeshStandardMaterial || m.isMeshLambertMaterial) && !m.transparent && m.depthWrite && m.side === THREE.FrontSide && !m.vertexColors && !m.emissiveMap && m.emissive.getHex() === 0;
+};
+function bakeParts(root, {skip = new Set(), tile = 0, sways = null, castAll = false}){
+  root.updateWorldMatrix(true, true);
+  const inv = tile ? new THREE.Matrix4() : root.matrixWorld.clone().invert(), bins = new Map(), used = [], c = new THREE.Vector3(), sc = new THREE.Vector3();
+  const walk = (o, sway) => {
+    if (skip.has(o) || !o.visible) return;
+    const s = sways?.get(o); if (s) sway = {amp:s.amp, ph:s.ph, speed:s.tree ? 1.2 : 2, axis:new THREE.Vector3().setFromMatrixColumn(o.matrixWorld, 2).normalize(), at:new THREE.Vector3().setFromMatrixPosition(o.matrixWorld)};
+    if (canBake(o)){
+      const M = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld), line = o.material.userData.ol, map = line ? null : o.material.map;
+      c.setFromMatrixPosition(M); sc.setFromMatrixScale(M);
+      const cast = !line && (castAll || o.castShadow), geo = leanGeo(o.geometry, !!map, Math.max(sc.x, sc.y, sc.z) < (LITE ? .3 : .2));
+      const key = [line ? 'l' : 'f', map ? map.uuid : '', cast, sway ? sway.speed : 0, tile ? Math.floor(c.x/tile) + '_' + Math.floor(c.z/tile) : ''].join();
+      if (!bins.has(key)) bins.set(key, {line:!!line, map, cast, speed:sway ? sway.speed : 0, list:[], nv:0, ni:0});
+      const B = bins.get(key); B.list.push({geo, M, sway, t:line ? line.t : 0, color:line ? new THREE.Color(line.color) : o.material.color}); B.nv += geo.attributes.position.count; B.ni += geo.index.count; used.push(o);
+    }
+    for (const k of o.children) walk(k, sway);
+  };
+  walk(root, null);
+  for (const o of used) o.removeFromParent();
+  const prune = o => { for (const k of o.children.slice()) if (!skip.has(k)) prune(k); if (o !== root && o.type === 'Group' && !o.children.length && !skip.has(o)) o.removeFromParent(); };
+  prune(root);
+  const p = new THREE.Vector3(), n = new THREE.Vector3(), nm = new THREE.Matrix3(), d = new THREE.Vector3(), out = [];
+  for (const B of bins.values()){
+    const pos = new Float32Array(B.nv*3), nor = B.line ? null : new Int16Array(B.nv*4), col = new Uint16Array(B.nv*4), uv = B.map ? new Float32Array(B.nv*2) : null, sw = B.speed ? new Float32Array(B.nv*4) : null, idx = new (B.nv > 65535 ? Uint32Array : Uint16Array)(B.ni);
+    let v = 0, q = 0;
+    for (const {geo, M, sway, t, color} of B.list){
+      const P = geo.attributes.position, N = geo.attributes.normal, U = geo.attributes.uv, I = geo.index, base = v, flip = M.determinant() < 0, r = Math.round(color.r*65535), g = Math.round(color.g*65535), b = Math.round(color.b*65535); nm.getNormalMatrix(M);
+      for (let i = 0; i < P.count; i++, v++){
+        p.fromBufferAttribute(P, i); n.fromBufferAttribute(N, i).normalize(); if (t) p.addScaledVector(n, t); p.applyMatrix4(M);
+        pos[v*3] = p.x; pos[v*3 + 1] = p.y; pos[v*3 + 2] = p.z; col[v*4] = r; col[v*4 + 1] = g; col[v*4 + 2] = b; col[v*4 + 3] = 65535;
+        if (nor){ n.applyMatrix3(nm).normalize(); nor[v*4] = n.x*32767; nor[v*4 + 1] = n.y*32767; nor[v*4 + 2] = n.z*32767; }
+        if (uv){ uv[v*2] = U.getX(i); uv[v*2 + 1] = U.getY(i); }
+        if (sw){ d.crossVectors(sway.axis, p.sub(sway.at)).multiplyScalar(sway.amp); sw[v*4] = d.x; sw[v*4 + 1] = d.y; sw[v*4 + 2] = d.z; sw[v*4 + 3] = sway.ph; }
+      }
+      for (let i = 0; i < I.count; i += 3){ const a = I.getX(i), x = I.getX(i + 1), y = I.getX(i + 2); idx[q++] = base + a; idx[q++] = base + (flip ? y : x); idx[q++] = base + (flip ? x : y); }
+    }
+    const geo = new THREE.BufferGeometry(); geo.setIndex(new THREE.BufferAttribute(idx, 1)); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute(B.line ? 'oc' : 'color', new THREE.BufferAttribute(col, 4, true)); if (nor) geo.setAttribute('normal', new THREE.BufferAttribute(nor, 4, true)); if (uv) geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); if (sw) geo.setAttribute('sway', new THREE.BufferAttribute(sw, 4));
+    const m = new THREE.Mesh(geo, bakeMat(B.line, B.map, B.speed)); m.castShadow = B.cast; m.receiveShadow = !B.line; m.matrixAutoUpdate = false; m.raycast = () => {};
+    root.add(m); out.push(m);
+  }
+  return out;
+}
+// one moving thing (a crown, a lantern, the flag): merged in place, still moves as before. Returns [fill, outline] first
+const bakeLocal = o => bakeParts(o, {castAll:true}).sort((a, b) => !!a.material.isShaderMaterial - !!b.material.isShaderMaterial);
+function bakeStatic(sc, moving = []){
+  const skip = new Set(moving), here = new Map(swayers.filter(s => !skip.has(s.o) && inScene(s.o, sc)).map(s => [s.o, s]));
+  bakeParts(sc, {skip, tile:20, sways:here});
+  for (let i = swayers.length - 1; i >= 0; i--) if (here.has(swayers[i].o)) swayers.splice(i, 1);
+}
+const inScene = (o, sc) => { while (o.parent) o = o.parent; return o === sc; };
+// a soft disc under something that walks, for phones
+const softDisc = (rx, rz, z = 0) => { const m = new THREE.Mesh(G.disc, softDisc.mat ||= new THREE.MeshBasicMaterial({color:'#2d4a1c', transparent:true, opacity:.26, depthWrite:false})); m.rotation.x = -Math.PI/2; m.position.set(0, .055, z); m.scale.set(rx, rz, 1); m.renderOrder = 3; return m; };
+
 /* ================= ground ================= */
 // smooth value noise for the lawn colors
 const NOISE = (() => { const r = mulberry(41), P = new Float32Array(512); for (let i = 0; i < 512; i++) P[i] = r(); return P; })();
@@ -877,7 +1042,7 @@ const lawnTex = canvasTex(256, 256, (g, w, h) => {
   for (let i = 0; i < 900; i++){ const x = r()*w, y = r()*h, s = 1.5 + r()*5; g.fillStyle = r() < .5 ? `rgba(70,110,30,${.05 + r()*.08})` : `rgba(255,255,210,${.06 + r()*.1})`; g.beginPath(); g.ellipse(x, y, s, s*.6, r()*3, 0, 7); g.fill(); }
 }, [48, 48]);
 function makeGround(size){
-  const geo = new THREE.PlaneGeometry(size, size, 160, 160); geo.rotateX(-Math.PI/2);
+  const seg = LITE ? 90 : 160, geo = new THREE.PlaneGeometry(size, size, seg, seg); geo.rotateX(-Math.PI/2);
   const a = new THREE.Color(LOOK.grassA), b = new THREE.Color(LOOK.grassB), c = new THREE.Color(), pos = geo.attributes.position, col = [];
   for (let i = 0; i < pos.count; i++){
     const x = pos.getX(i), z = pos.getZ(i), n = THREE.MathUtils.smoothstep(fbm(x*.045, z*.045), .3, .72);
@@ -931,19 +1096,19 @@ const PETALS = [['#fffaf0', '#f6c042'], ['#fffaf0', '#f6c042'], ['#f7b2c4', '#f6
 function meadow(target, {n, fl, box:[x0, x1, z0, z1], ok, near, seed}){
   const r = mulberry(seed), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = new THREE.Vector3(), P = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0);
   if (LITE){ n = Math.round(n*.6); fl = Math.round(fl*.6); }
-  const grass = new THREE.InstancedMesh(bladeGeo, windy(new THREE.MeshStandardMaterial({color:'#ffffff', vertexColors:true, roughness:.95, side:THREE.DoubleSide}), .11), n);
+  const Mat = ({roughness, ...o}) => LITE ? new THREE.MeshLambertMaterial(o) : new THREE.MeshStandardMaterial({roughness, ...o});
+  // planted in tiles, so only the part of the lawn you can see is drawn
+  const TILE = 18, tiles = new Map(), plant = (kind, x, z, m, c) => { const key = kind + Math.floor(x/TILE) + ',' + Math.floor(z/TILE); if (!tiles.has(key)) tiles.set(key, {kind, m:[], c:[]}); const T = tiles.get(key); T.m.push(...m.elements); T.c.push(c.r, c.g, c.b); };
   let k = 0, tries = 0;
   while (k < n && tries++ < n*8){
     const pick = near && r() < .3 ? near(r) : [x0 + r()*(x1 - x0), z0 + r()*(z1 - z0)];
     if (!ok(pick[0], pick[1])) continue;
     const h = .26 + r()*.2, w = 1.05 + r()*.35;
     M.compose(P.set(pick[0], 0, pick[1]), Q.setFromAxisAngle(Y, r()*6.28), S.set(w, h, w));
-    grass.setMatrixAt(k, M); grass.setColorAt(k, GRASS_COLORS[Math.floor(r()*GRASS_COLORS.length)]); k++;
+    plant('g', pick[0], pick[1], M, GRASS_COLORS[Math.floor(r()*GRASS_COLORS.length)]); k++;
   }
-  grass.count = k; grass.receiveShadow = true; grass.castShadow = false; grass.frustumCulled = false;
   // wildflowers: some in little clusters, some on their own
-  const petalMat = windy(new THREE.MeshStandardMaterial({color:'#ffffff', roughness:.85, side:THREE.DoubleSide, emissive:'#ffffff', emissiveIntensity:.08}), .07);
-  const petals = new THREE.InstancedMesh(petalGeo, petalMat, fl), eyes = new THREE.InstancedMesh(eyeGeo, petalMat, fl);
+  const petalMat = windy(Mat({color:'#ffffff', roughness:.85, side:THREE.DoubleSide, emissive:'#ffffff', emissiveIntensity:.08}), .07);
   let j = 0; tries = 0; let cx = 0, cz = 0, left = 0, kind = 0;
   while (j < fl && tries++ < fl*10){
     if (left <= 0){ cx = x0 + r()*(x1 - x0); cz = z0 + r()*(z1 - z0); left = r() < .6 ? 3 + Math.floor(r()*6) : 1; kind = Math.floor(r()*PETALS.length); }
@@ -951,11 +1116,14 @@ function meadow(target, {n, fl, box:[x0, x1, z0, z1], ok, near, seed}){
     if (!ok(x, z)) continue;
     const s = .8 + r()*.45, ty = PETALS[r() < .75 ? kind : Math.floor(r()*PETALS.length)];
     M.compose(P.set(x, 0, z), Q.setFromAxisAngle(Y, r()*6.28), S.set(s, .24 + r()*.2, s));
-    petals.setMatrixAt(j, M); eyes.setMatrixAt(j, M); petals.setColorAt(j, ty[0]); eyes.setColorAt(j, ty[1]); j++;
+    plant('p', x, z, M, ty[0]); plant('e', x, z, M, ty[1]); j++;
   }
-  for (const m of [petals, eyes]){ m.count = j; m.receiveShadow = true; m.frustumCulled = false; }
-  target.add(grass, petals, eyes);
-  return {grass, petals, eyes};
+  const KIND = {g:[bladeGeo, windy(Mat({color:'#ffffff', vertexColors:true, roughness:.95, side:THREE.DoubleSide}), .11)], p:[petalGeo, petalMat], e:[eyeGeo, petalMat]};
+  for (const T of tiles.values()){
+    const im = new THREE.InstancedMesh(...KIND[T.kind], T.c.length/3);
+    im.instanceMatrix.array.set(T.m); im.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(T.c), 3);
+    im.receiveShadow = true; im.matrixAutoUpdate = false; target.add(im);
+  }
 }
 
 function blob(x, z, r, color, y=0.012, add=true){
@@ -1030,15 +1198,22 @@ const fishTail = (() => { const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.quad
 const fishFin = (() => { const g = new THREE.CircleGeometry(.09, 10, 0, Math.PI); g.rotateX(-Math.PI/2); return g; })();
 const KOI = [['#ff8a3d', '#fff4e6'], ['#ffffff', '#ff7a45'], ['#ffb347', '#ffffff'], ['#f26b5b', '#fff4e6']];
 function makeFish(r){
-  const [a, b] = KOI[Math.floor(r()*KOI.length)], f = new THREE.Group(), tail = new THREE.Group();
-  const m1 = new THREE.MeshBasicMaterial({color:a, transparent:true, opacity:.88, depthWrite:false}), m2 = new THREE.MeshBasicMaterial({color:b, transparent:true, opacity:.88, depthWrite:false});
-  const body = new THREE.Mesh(fishBody, m1); f.add(body);
-  const spot = new THREE.Mesh(G.disc, m2); spot.rotation.x = -Math.PI/2; spot.position.set(.06 - r()*.12, .072, 0); spot.scale.set(.1, .07, 1); f.add(spot);
-  const eyeM = new THREE.MeshBasicMaterial({color:'#3a2a22'});
-  for (const s of [-1, 1]){ const e = new THREE.Mesh(G.disc, eyeM); e.rotation.x = -Math.PI/2; e.position.set(.22, .066, .06*s); e.scale.setScalar(.022); f.add(e); const fin = new THREE.Mesh(fishFin, m1); fin.position.set(.08, 0, .1*s); fin.scale.z = s; f.add(fin); }
-  tail.position.x = -.3; tail.add(new THREE.Mesh(fishTail, m1)); f.add(tail); f.userData.tail = tail;
+  const [a, b] = KOI[Math.floor(r()*KOI.length)], f = new THREE.Group(), tail = new THREE.Group(), shift = .06 - r()*.12;
+  const flat = new THREE.Matrix4().makeRotationX(-Math.PI/2), at = (x, y, z, sx, sy, sz, rot) => { const m = new THREE.Matrix4().makeTranslation(x, y, z); if (rot) m.multiply(rot); return m.multiply(new THREE.Matrix4().makeScale(sx, sy, sz)); };
+  const list = [[fishBody, a, new THREE.Matrix4()], [G.disc, b, at(shift, .072, 0, .1, .07, 1, flat)]];
+  for (const s of [-1, 1]) list.push([fishFin, a, at(.08, 0, .1*s, 1, 1, s)], [G.disc, '#3a2a22', at(.22, .078, .06*s, .022, .022, 1, flat)]);
+  const pos = [], col = [], idx = [], v = new THREE.Vector3(), c = new THREE.Color();
+  for (const [g, hex, m] of list){
+    const base = pos.length/3, P = g.attributes.position; c.set(hex);
+    for (let i = 0; i < P.count; i++){ v.fromBufferAttribute(P, i).applyMatrix4(m); pos.push(v.x, v.y, v.z); col.push(c.r, c.g, c.b); }
+    for (let i = 0; i < g.index.count; i++) idx.push(base + g.index.getX(i));
+  }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); geo.setIndex(idx);
+  f.add(new THREE.Mesh(geo, fishMat));
+  tail.position.x = -.3; tail.add(new THREE.Mesh(fishTail, fishTailMat[a] ??= new THREE.MeshBasicMaterial({color:a, transparent:true, opacity:.88, depthWrite:false}))); f.add(tail); f.userData.tail = tail;
   f.scale.setScalar(.9 + r()*.5); f.traverse(o => { o.renderOrder = 2; }); return f;
 }
+const fishMat = new THREE.MeshBasicMaterial({vertexColors:true, transparent:true, opacity:.88, depthWrite:false, side:THREE.DoubleSide}), fishTailMat = {};
 function river(points){
   const curve = new THREE.CatmullRomCurve3(points.map(([x, z]) => new THREE.Vector3(x, 0, z)));
   const N = 320, len = curve.getLength();
@@ -1173,13 +1348,12 @@ function tree(x, z, s=1, kind='plain'){
   g.position.set(x, 0, z); g.rotation.y = rand()*6; W.add(g);
   colliders.push({x, z, r:.75*s});
   swayers.push({o:crown, amp:.025, ph:rand()*6, tree:true});
-  // own materials so the crown can fade when the hero walks behind it
-  const mats = [], outlines = [];
-  crown.traverse(o => {
-    if (o.material?.isMeshStandardMaterial){ o.material = o.material.clone(); o.material.transparent = true; mats.push(o.material); }
-    else if (o.material?.isShaderMaterial) outlines.push(o);
-  });
-  fadeTrees.push({x, z, s, mats, outlines, f:1});
+  // on screen 1 the crown turns see-through when the hero walks behind it, so it stays its own piece (screen 2 bakes it with the rest)
+  if (W === scene){
+    const [fill, line] = bakeLocal(crown);
+    const fade = fill.material.clone(); fade.onBeforeCompile = fill.material.onBeforeCompile; fade.customProgramCacheKey = fill.material.customProgramCacheKey; fade.transparent = true;
+    fadeTrees.push({x, z, s, fill, line, solid:fill.material, fade, f:1});
+  }
   return g;
 }
 
@@ -1216,7 +1390,7 @@ function lantern(){
   glass.position.y = .06; g.add(glass);
   for (const [x, z] of [[-1,-1],[1,-1],[-1,1],[1,1]]) g.add(part(G.box, '#4a3424', {pos:[x*.13, .06, z*.13], scale:[.035, .36, .035], outline:0, shadow:false}));
   g.add(part(G.box, '#4a3424', {pos:[0, -.13, 0], scale:[.3, .05, .3], outline:0}));
-  const pl = new THREE.PointLight('#ffc56b', 3, 6, 1.6); pl.position.y = .06; g.add(pl);
+  if (!LITE){ const pl = new THREE.PointLight('#ffc56b', 3, 6, 1.6); pl.position.y = .06; g.add(pl); }
   return g;
 }
 function signTexture(){
@@ -1663,7 +1837,7 @@ async function loadMascot(){
     const src = o.material;
     o.material = new THREE.MeshToonMaterial({map:src.map, color:'#ffffff', gradientMap:gradSoft, emissive:'#ffffff', emissiveMap:src.map, emissiveIntensity:.42});
     if (o.material.map) o.material.map.colorSpace = THREE.SRGBColorSpace;
-    o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false;
+    o.castShadow = !LITE; o.receiveShadow = true; o.frustumCulled = false;
     const om = new THREE.MeshBasicMaterial({color:C.ink, side:THREE.BackSide});
     const thick = .022 / k;
     om.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\n transformed += normalize(normal) * ${thick.toFixed(5)};`); };
@@ -1824,7 +1998,7 @@ const backLines = () => [
 const arriveLines = n => [
   {text:`Look at ${n} go! This garden is home now.`, face:'laugh'},
   {text:`Pat ${n} and see what happens. I am not responsible for the mood.`, face:'wink'},
-  {text:"The river is down on the left. The fish are very startup.", face:'grin'}
+  {text:"The river is down on the left. Some of what's in it is even fish.", face:'grin'}
 ];
 let LINES = HELLO, dlgMode = 'hello';
 let autoNext = 0;
@@ -2201,15 +2375,16 @@ let qi = 0, picks = QUIZ.map(() => -1), pushed = QUIZ.map(() => false), otherTex
 QUIZ.forEach(Q => Q.opts.forEach(o => { const i = new Image(); i.src = `art/${o.img}.webp`; }));
 function quizHTML(){
   if (flow.step === 'brand') return `<div class="qtab">${ico('egg', 16)}<span>The Egg Store</span></div>
-    <form class="body" id="brandF" novalidate><div class="fscroll"><button class="jback" type="button" id="bBack" style="margin:-8px 0 6px">${ico('arrow-left')}Back to the garden</button><h2>Give your brand a face.</h2><p class="lead2">Tell us about your brand and we'll hatch a mascot that looks and acts just like you.</p>
+    <form class="body" id="brandF" novalidate><div class="fscroll"><button class="jback" type="button" id="bBack" style="margin:-8px 0 6px">${ico('arrow-left')}Back to the garden</button><h2>Give your brand a face.</h2><p class="lead2">Online shop, studio, café or app: tell us what you do and we'll hatch a mascot that looks and acts just like you.</p>
     <div class="frow"><div><label class="fl" for="bName">Brand name</label><input class="fin" id="bName" type="text" maxlength="40" autocomplete="organization" placeholder="e.g. Acme" value="${esc(brandInfo.name || '')}"></div>
       <div><label class="fl" for="bSite">Website <em>(optional)</em></label><div class="fwrap">${ico('globe')}<input class="fin" id="bSite" type="text" inputmode="url" autocomplete="url" placeholder="acme.com" value="${esc(brandInfo.site)}"></div></div></div>
     <label class="fl" for="bDesc">About your brand</label>
-    <textarea class="fin" id="bDesc" placeholder="What you sell, who it's for, and how you sound. e.g. Acme makes invoicing software for freelancers. Friendly, a bit playful, never salesy." maxlength="600">${esc(brandInfo.desc)}</textarea>
+    <textarea class="fin" id="bDesc" placeholder="What you sell, who it's for, and how you sound. e.g. Acme sells small-batch candles to tired parents. Warm, a bit cheeky, never salesy." maxlength="600">${esc(brandInfo.desc)}</textarea>
     <label class="fl">Brand colors <em>(optional)</em></label>
     <div class="bcols" id="bCols"></div>
     <div class="fnote2">Upload your logo or a brand guide page and we'll pick the colors for you.</div></div>
     <button class="qb main wide" type="submit">Find my egg${ico('arrow-right')}</button>
+    <button class="qb ghost wide" type="button" id="bLucky">${ico('shuffle')}Skip the quiz, surprise me</button>
     <div class="fnote">${ico('egg', 16)}${FREE_PER_DAY} free eggs every day · no credit card</div></form>`;
   const Q = QUIZ[qi], last = qi === QUIZ.length - 1;
   return `<div class="qtab">${ico('egg', 16)}<span>Question ${qi + 1} of ${QUIZ.length}</span></div>
@@ -2225,7 +2400,7 @@ ${Q.other ? `<div class="opt other${isOther(qi) ? ' sel' : ''}" role="radio" tab
 }
 function bindQuiz(){
   const f = quizEl.querySelector('#brandF');
-  if (f){ f.addEventListener('submit', e => { e.preventDefault(); submitBrand(); }); quizEl.querySelector('#bBack').addEventListener('click', back); bindColors(); return; }
+  if (f){ f.addEventListener('submit', e => { e.preventDefault(); submitBrand(); }); quizEl.querySelector('#bLucky').addEventListener('click', luckyHatch); quizEl.querySelector('#bBack').addEventListener('click', back); bindColors(); return; }
   quizEl.querySelectorAll('.opt').forEach(b => b.addEventListener('click', e => { if (e.target.closest('.oin') && isOther(qi)) return; pick(+b.dataset.i); }));
   const oin = quizEl.querySelector('.oin'), orow = quizEl.querySelector('.opt.other');
   if (oin){
@@ -2292,12 +2467,28 @@ async function colorsFromImage(file){
     return {colors:picked.map(hex), thumb:tc.toDataURL('image/png')};
   } finally { URL.revokeObjectURL(url); }
 }
-function submitBrand(){
+// both buttons on the form need the two required fields: brand name and about
+function readBrand(){
   unlockAudio();
-  const d = quizEl.querySelector('#bDesc'), s = quizEl.querySelector('#bSite'), nm = quizEl.querySelector('#bName'), desc = d.value.trim();
-  if (desc.length < 3){ d.classList.remove('bad'); void d.offsetWidth; d.classList.add('bad'); d.focus(); S2.hop = 1; say('Tell me a little about your brand first!'); return; }
-  brandInfo.desc = desc; brandInfo.site = s.value.trim(); brandInfo.name = nm.value.trim(); LS.set('brand', brandInfo);
-  document.activeElement?.blur?.();
+  const d = quizEl.querySelector('#bDesc'), s = quizEl.querySelector('#bSite'), nm = quizEl.querySelector('#bName'), name = nm.value.trim(), desc = d.value.trim();
+  const bad = [[nm, !name], [d, desc.length < 3]].filter(x => x[1]).map(x => x[0]);
+  for (const e of [nm, d]) e.classList.remove('bad');
+  if (bad.length){
+    for (const e of bad){ void e.offsetWidth; e.classList.add('bad'); }
+    bad[0].focus(); S2.hop = 1; say(bad.length > 1 ? 'Tell me your brand name and what you do first!' : bad[0] === nm ? 'What is your brand called?' : 'Tell me a little about your brand first!'); return false;
+  }
+  brandInfo.desc = desc; brandInfo.site = s.value.trim(); brandInfo.name = name; LS.set('brand', brandInfo);
+  document.activeElement?.blur?.(); return true;
+}
+// no quiz: Bính Nghê picks every answer, then it goes the usual way (email if we don't have one, an egg, the hatch)
+function luckyHatch(){
+  if (HS.on || !readBrand()) return;
+  picks = QUIZ.map(Q => Math.floor(Math.random()*Q.opts.filter(o => o.img !== 't-surprise').length)); pushed = QUIZ.map(() => true); otherText = QUIZ.map(() => '');
+  S2.hop = 1; S2.eggKick = 1.4; sfx.pickChime(); say("No questions asked? Bold. I like you.");
+  finishQuiz();
+}
+function submitBrand(){
+  if (!readBrand()) return;
   flow.step = 'quiz'; qi = 0; picks = QUIZ.map(() => -1); pushed = QUIZ.map(() => false); otherText = QUIZ.map(() => '');
   sfx.pickChime(); S2.hop = 1; S2.eggKick = 1; S2.goal = Math.min(S2.goal + 4, S2.L - 6);
   const bn = brandTitle();
@@ -2574,39 +2765,39 @@ let dlP = null; const getDl = () => dlP ??= getCap('downloads');
 function persistMascot(m){ const i = mascots.findIndex(x => x.id === m.id); if (i >= 0){ mascots[i] = m; saveMascots(); } }
 // rows: personality (funny, calm, nerd, hype) x voice (short, witty, warm). {B} = brand
 const PERSONA = [
-  [{type:'The One-Liner Machine', slogans:['Ship fast. Joke faster.', 'Less talk. More punchlines.'], hi:"I'm {B}'s funniest hire and I work for snacks. I keep it short, because attention spans are shorter than runways.", party:"they'd leave by ten and still get quoted in the group chat.", loves:'Replies that just say “lol”', fears:'“Let’s circle back”', move:'Ends a meeting in one line'},
-   {type:'The Daily Standup Comic', slogans:['Pre-revenue. Post-cringe.', 'Laugh now. Invoice later.'], hi:"I do {B}'s daily standup. The comedy kind. Nobody has blockers when they're laughing.", party:"they'd roast the playlist, fix the playlist, then ask about your churn.", loves:'A perfectly timed GIF', fears:'“Quick sync?” at 5:58 PM', move:'Turns bugs into bits'},
-   {type:'The Office Golden Retriever', slogans:['Good vibes. Great retention.', 'Here for you. And the snacks.'], hi:"I'm {B}'s emotional support co-founder. I say hi to everyone, even the lurkers on the pricing page.", party:"they'd hug the host, do the dishes and remember your dog's name.", loves:'Users who actually reply', fears:'Being left on read', move:'Makes churned users miss you'}],
-  [{type:'The Quiet Closer', slogans:['Say less. Close more.', 'Calm inbox. Full pipeline.'], hi:"I'm the calm one at {B}. Three tabs open, zero drama. When I say it's handled, go touch some grass.", party:"they'd bring good wine, say eight words, and everyone would ask who that was.", loves:'A one-page doc', fears:'The 47-slide deck', move:'Ends threads with “Done.”'},
-   {type:'The Deadpan Genius', slogans:['Low drama. High margins.', 'Unbothered. Profitable-ish.'], hi:"I've read every doc at {B}, so nobody has to type “per my last email” ever again. You're welcome.", party:"they'd stand by the snacks and quietly fix your cap table.", loves:'Being right, silently', fears:'“Let’s just wing it”', move:'Explains the product to your mom'},
-   {type:'The Founder Whisperer', slogans:['Breathe in. Ship out.', 'Soft voice. Strong roadmap.'], hi:"I'm the 2 AM voice at {B}. The server is fine. You are fine. Drink some water, push it tomorrow.", party:"they'd make tea at midnight and talk three founders out of a rebrand.", loves:'Deploys on a Tuesday', fears:'Friday 5 PM deploys', move:'Calms the whole Slack down'}],
-  [{type:'The Changelog Poet', slogans:['Small fixes. Big feelings.', 'v2 is always better.'], hi:"I read {B}'s changelog for fun. Yes, all of it. Ask me about version 1.4.2. It changed me.", party:"they'd rename your wifi to something useful and leave a bulleted thank-you note.", loves:'A clean commit message', fears:'“Fixed stuff”', move:'Spots the typo in prod'},
-   {type:'The Spreadsheet Gremlin', slogans:['In formulas we trust.', 'Trust me, I A/B tested it.'], hi:"I live in {B}'s spreadsheets and I bite when someone hardcodes a number. Otherwise I'm adorable.", party:"they'd rank your snacks. Weighted average. Sources cited.", loves:'A pivot table that slaps', fears:'Merged cells', move:'Smells bad data three tabs away'},
-   {type:'The Friendly Rabbit Hole', slogans:['Stay curious. Ship anyway.', 'One tab? Never heard of it.'], hi:"I'm {B}'s biggest nerd. Ask one tiny question, get the answer, the backstory and a fun fact about eggs.", party:"they'd explain compounding to your cat, and the cat would get it.", loves:'“Wait, how does that work?”', fears:'“Skip tour” buttons', move:'Opens 64 tabs, closes none'}],
-  [{type:'The Ship It Button', slogans:['Done beats perfect.', 'Ship it. Then ship it again.'], hi:"I'm {B}'s big red button. You say “maybe next sprint”. I say “it's live”.", party:"they'd start a countdown at 9 PM. It's not even New Year.", loves:'Merging on the first try', fears:'“Let’s wait for Q3”', move:'Launches before lunch'},
-   {type:'The Walking Launch Day', slogans:['Every day is launch day.', 'Delulu is the go-to-market.'], hi:"I run {B}'s hype department. Twelve signups? That's a football team plus a sub. We are SO back.", party:"they'd bring a gong and hit it every time someone opens a soda.", loves:'That first payment ping', fears:'“Let’s manage expectations”', move:'Rings the gong for $9 MRR'},
-   {type:'The Day One Believer', slogans:['Tiny team. Main character.', 'We’re so back. Always.'], hi:"I believed in {B} before the landing page had a landing. Tell me your wildest idea. I'm already clapping.", party:"they'd cheer for your toast, your dance moves and your side project.", loves:'Screenshots of nice reviews', fears:'A quiet group chat', move:'Gives your MVP a standing ovation'}]
+  [{type:'The One-Liner Machine', slogans:['Sell more. Explain less.', 'Less talk. More punchlines.'], hi:"I'm {B}'s funniest hire and I work for snacks. I keep it short, because nobody has ever finished a product description.", party:"they'd leave by ten and still get quoted in the group chat.", loves:'Replies that just say “lol”', fears:'“Let’s circle back”', move:'Ends a meeting in one line'},
+   {type:'The Packing Table Comic', slogans:['Fast shipping. Slow jokes.', 'Laugh now. Invoice later.'], hi:"I do stand-up at {B}'s packing table. Tough crowd. Mostly bubble wrap, but it pops in the right places.", party:"they'd roast the playlist, fix the playlist, then ask about your return policy.", loves:'A perfectly timed GIF', fears:'“Quick call?” at 5:58 PM', move:'Turns returns into regulars'},
+   {type:'The Shop Golden Retriever', slogans:['Good vibes. Great reviews.', 'Here for you. And the snacks.'], hi:"I'm {B}'s emotional support co-founder. I say hi to everyone, even the ones who are “just browsing”.", party:"they'd hug the host, do the dishes and remember your dog's name.", loves:'Customers who write back', fears:'Being left on read', move:'Makes one-time buyers come back'}],
+  [{type:'The Quiet Closer', slogans:['Say less. Sell more.', 'Calm inbox. Full order book.'], hi:"I'm the calm one at {B}. Three tabs open, zero drama. When I say it's handled, go touch some grass.", party:"they'd bring good wine, say eight words, and everyone would ask who that was.", loves:'A one-page plan', fears:'The 47-slide deck', move:'Ends threads with “Done.”'},
+   {type:'The Deadpan Genius', slogans:['Low drama. High margins.', 'Unbothered. In stock.'], hi:"I know every price, size and policy at {B}, so nobody has to type “per my last email” ever again. You're welcome.", party:"they'd stand by the snacks and quietly fix your pricing.", loves:'Being right, silently', fears:'“Let’s just wing it”', move:'Explains the product to your mom'},
+   {type:'The Founder Whisperer', slogans:['Breathe in. Ship out.', 'Soft voice. Strong margins.'], hi:"I'm the 2 AM voice at {B}. The orders are fine. You are fine. Drink some water, the inbox can wait until morning.", party:"they'd make tea at midnight and talk three founders out of a rebrand.", loves:'A slow, sunny Tuesday', fears:'Black Friday, 11:59 PM', move:'Calms an angry inbox in one reply'}],
+  [{type:'The Fine Print Poet', slogans:['Small details. Big feelings.', 'Version two is always better.'], hi:"I read {B}'s fine print for fun. Yes, all of it. Ask me about paragraph four. It changed me.", party:"they'd rename your wifi to something useful and leave a bulleted thank-you note.", loves:'A perfectly folded box', fears:'“Good enough”', move:'Spots the typo before it prints'},
+   {type:'The Spreadsheet Gremlin', slogans:['In formulas we trust.', 'Trust me, I tested it twice.'], hi:"I live in {B}'s spreadsheets and I bite when someone guesses the numbers. Otherwise I'm adorable.", party:"they'd rank your snacks. Weighted average. Sources cited.", loves:'A pivot table that slaps', fears:'Merged cells', move:'Smells a sellout three weeks away'},
+   {type:'The Friendly Rabbit Hole', slogans:['Stay curious. Sell anyway.', 'One tab? Never heard of it.'], hi:"I'm {B}'s biggest nerd. Ask one tiny question, get the answer, the backstory and a fun fact about eggs.", party:"they'd explain compounding to your cat, and the cat would get it.", loves:'“Wait, how is it made?”', fears:'“Skip intro” buttons', move:'Opens 64 tabs, closes none'}],
+  [{type:'The Big Red Button', slogans:['Done beats perfect.', 'Launch it. Then launch it again.'], hi:"I'm {B}'s big red button. You say “maybe next month”. I say “it's live”.", party:"they'd start a countdown at 9 PM. It's not even New Year.", loves:'Selling out on day one', fears:'“Let’s wait for Q3”', move:'Launches before lunch'},
+   {type:'The Walking Launch Day', slogans:['Every day is launch day.', 'Delulu is the marketing plan.'], hi:"I run {B}'s hype department. Twelve orders? That's a football team plus a sub. We are SO back.", party:"they'd bring a gong and hit it every time someone opens a soda.", loves:'That first order ping', fears:'“Let’s manage expectations”', move:'Rings the gong for every sale'},
+   {type:'The Day One Believer', slogans:['Tiny team. Main character.', 'We’re so back. Always.'], hi:"I believed in {B} back when the only customer was your mom. Tell me your wildest idea. I'm already clapping.", party:"they'd cheer for your toast, your dance moves and your side project.", loves:'Screenshots of nice reviews', fears:'A quiet group chat', move:'Gives your first draft a standing ovation'}]
 ];
 const CAPTIONS = [
-  ["Was supposed to fix our onboarding today. Hatched a mascot instead. No regrets.\n\nMeet {N}, aka {T}. Life motto: “{S}”", "{BC} just hired someone who has never opened a spreadsheet and gets all the love anyway.\n\nWelcome {N}, {T}.", "Our newest teammate hatched from an egg. HR has questions.\n\nThis is {N}, {T}. “{S}”"],
-  ["We don't do hype at {b}. We do have a mascot now, though.\n\nThis is {N}, {T}. “{S}”", "Took four questions to find out our brand has better boundaries than I do.\n\nMeet {N}, {T}.", "Quiet launch. {BC} has a face now, and it looks calmer than any of us.\n\n{N}, {T}. “{S}”"],
-  ["Ran a very scientific 4-question quiz on {b}. Result: {N}, {T}.\n\nSample size: 1. Cuteness: statistically significant.", "Changelog, today:\n+ added a mascot\n+ named it {N}\n- lost an hour of roadmap time\n\nWorth it. Meet {T}.", "Turns out {b} has a personality type, and it's {T}.\n\nMeet {N}. Yes, there will be a spreadsheet about this."],
-  ["BIG NEWS. No, not a funding round. Better.\n\n{BC} has a MASCOT. Meet {N}, {T}. We are so back.", "It hatched. It's cute. It already believes in our Q1 more than I do.\n\nMeet {N}, {T}. “{S}”", "Every startup needs a main character. Ours is {N}, {T}.\n\n“{S}”"]
+  ["Was supposed to pack orders today. Hatched a mascot instead. No regrets.\n\nMeet {N}, aka {T}. Life motto: “{S}”", "{BC} just hired someone who has never opened a spreadsheet and gets all the love anyway.\n\nWelcome {N}, {T}.", "Our newest teammate hatched from an egg. HR has questions.\n\nThis is {N}, {T}. “{S}”"],
+  ["We don't do hype at {b}. We do have a mascot now, though.\n\nThis is {N}, {T}. “{S}”", "Took one egg to find out our brand has better boundaries than I do.\n\nMeet {N}, {T}.", "Quiet launch. {BC} has a face now, and it looks calmer than any of us.\n\n{N}, {T}. “{S}”"],
+  ["Ran a very scientific mascot test on {b}. Result: {N}, {T}.\n\nSample size: 1. Cuteness: statistically significant.", "Today at {b}:\n+ got a mascot\n+ named it {N}\n- lost an hour of real work\n\nWorth it. Meet {T}.", "Turns out {b} has a personality type, and it's {T}.\n\nMeet {N}. Yes, there will be a spreadsheet about this."],
+  ["BIG NEWS. No, not a sale. Better.\n\n{BC} has a MASCOT. Meet {N}, {T}. We are so back.", "It hatched. It's cute. It already believes in our next launch more than I do.\n\nMeet {N}, {T}. “{S}”", "Every brand needs a main character. Ours is {N}, {T}.\n\n“{S}”"]
 ];
 const TOTAL_LOOKS = GAL.size * PERSONA.length * PERSONA[0].length;   // real number of different mascots in the store
 const seedOf = m => { let h = 7; for (const c of String(m.id)) h = (h*31 + c.charCodeAt(0)) >>> 0; return h; };
 const noBrand = m => !m.brand || m.brand === 'Your brand';
 function personaOf(m){
   const a = m.answers || {}, p = Math.min(3, Math.max(0, a.personality | 0)), v = Math.min(2, Math.max(0, a.voice | 0)), P = PERSONA[p][v], sd = seedOf(m);
-  const B = noBrand(m) ? 'your startup' : m.brand;
+  const B = noBrand(m) ? 'your brand' : m.brand;
   // sliders start from the personality, then the voice, the kind of body and a tiny bit of egg luck move them (0 = left word, 1 = right word)
   const base = [[.82, .62, .60], [.20, .22, .13], [.36, .38, .67], [.70, .92, .86]][p], vo = [[-.04, -.16, -.05], [.12, .02, .09], [-.03, -.06, -.11]][v];
   const ty = {robot:[-.06, -.03, -.05], object:[.05, 0, .05], animal:[0, .04, 0]}[m.spec?.type] || [0, 0, 0];
   const sl = base.map((b, i) => { let x = b + vo[i] + ty[i] + (((sd >>> (i*5)) % 9) - 4)*.011; if (Math.abs(x - .5) < .07) x = x < .5 ? .43 : .57; return Math.min(.93, Math.max(.07, x)); });
-  return {p, v, type:P.type, slogan:P.slogans[sd % P.slogans.length], hi:P.hi.replaceAll('{B}', B), party:`If ${noBrand(m) ? 'your startup' : m.brand} came to your party, ${P.party}`, loves:P.loves, fears:P.fears, move:P.move, sliders:[['Serious', 'Silly', sl[0]], ['Quiet', 'Loud', sl[1]], ['Chill', 'Chaotic', sl[2]]]};
+  return {p, v, type:P.type, slogan:P.slogans[sd % P.slogans.length], hi:P.hi.replaceAll('{B}', B), party:`If ${noBrand(m) ? 'your brand' : m.brand} came to your party, ${P.party}`, loves:P.loves, fears:P.fears, move:P.move, sliders:[['Serious', 'Silly', sl[0]], ['Quiet', 'Loud', sl[1]], ['Chill', 'Chaotic', sl[2]]]};
 }
 function captionOf(m, k){
-  const P = personaOf(m), list = CAPTIONS[P.p], t = P.type.replace(/^The /, 'the '), b = noBrand(m) ? 'our startup' : m.brand;
+  const P = personaOf(m), list = CAPTIONS[P.p], t = P.type.replace(/^The /, 'the '), b = noBrand(m) ? 'our brand' : m.brand;
   return list[k % list.length].replaceAll('{N}', m.name).replaceAll('{T}', t).replaceAll('{S}', P.slogan).replaceAll('{BC}', b[0].toUpperCase() + b.slice(1)).replaceAll('{b}', b) + `\n\nHatch yours: ${shareLink(m)}`;
 }
 /* a link that opens this mascot's card for anyone (everything it needs sits after the #) */
@@ -2865,12 +3056,22 @@ async function fetchKey(){
   try { sessionStorage.removeItem('eggstore-claim'); } catch {}
   claim.state = key ? 'ok' : 'late'; claim.key = key?.key;
   if (jOpen && jPage === 'claim') openJournal('claim', jOpts); else if (key) toast('Your egg pack is ready!');
-  if (key) sfx.fanfare();
+  if (key){ sfx.fanfare(); if (jOpen && jPage === 'claim') cssConfetti(130); }
+}
+// the left page: the eggs you have, what they do, and paper confetti once they are really there
+const TRAY = ['#fdf0dc', '#e9f3fb', '#fbe0dc', '#ffeab8', '#dfeed0', '#f0dcc4', '#e6e0f6', '#fdf0dc', '#ffd9b8', '#d9efe9'];
+function claimLeft(st){
+  const n = st === 'ok' ? Math.min(POLAR.size, keyLeft(claim.key)) : st === 'wait' ? 0 : -1, C = ['#ff5d73', '#ffb433', '#4f8ff0', '#00a761', '#9a7bf0', '#aa0000'];
+  const bits = st === 'ok' ? `<div class="bits" aria-hidden="true">${Array.from({length:34}, (_, i) => { const side = i % 2; return `<i style="left:${(side ? 74 + Math.random()*24 : 2 + Math.random()*24).toFixed(1)}%;top:${(2 + Math.random()*44).toFixed(1)}%;background:${C[i % C.length]};--r:${(Math.random()*180).toFixed(0)}deg;--d:${(Math.random()*.7).toFixed(2)}s${i % 5 === 0 ? ';border-radius:50%;width:9px;height:9px' : ''}"></i>`; }).join('')}</div>` : '';
+  return `${bits}<div class="cbox"><div class="nestbox"><img src="art/plan-eggs.webp" alt="A carton with ten speckled eggs"></div>
+    ${n >= 0 ? `<div class="tray" role="img" aria-label="${n} of ${POLAR.size} eggs ready">${TRAY.map((c, i) => `<i class="${i < n ? 'in' : ''}" style="--c:${c};--d:${(.25 + i*.07).toFixed(2)}s"></i>`).join('')}</div>` : ''}
+    <div class="lab">What's in the box</div>
+    <ul class="inc">${['Ten hatches, any style, any brand', 'A card to download for every mascot', 'A home in the garden for each of them', `Your ${FREE_PER_DAY} free eggs a day still come first`].map(t => `<li>${ico('check-circle')}${t}</li>`).join('')}</ul></div>`;
 }
 function pageClaim(){
   const st = claim.state, go = jOpts.after ? 'Hatch my egg' : 'Back to the eggs';
   return {tag:'Egg pack',
-    l:`<div class="nestbox"><img src="art/plan-eggs.webp" alt="A pack of eggs"></div>`,
+    l:claimLeft(st),
     r:st === 'wait' ? `<h2 class="jt">Payment received</h2>${tipBox('Thank you! I am wrapping your eggs.', 'happy')}<div class="kwait" role="status"><i></i>Getting your key. This takes a few seconds.</div>`
     : st === 'ok' ? `<h2 class="jt">10 eggs are yours</h2>${tipBox('Fresh from the hens. They never expire!', 'laugh')}
       <div class="lab" style="margin-top:18px">Your key</div><div class="kcode"><code>${esc(claim.key)}</code><button class="jlink" type="button" id="cCopy">${ico('copy', 16)}Copy</button></div>
@@ -3069,11 +3270,11 @@ function buildCart(){
 }
 function buildScreen2(){
   const sc = new THREE.Scene();
-  sc.background = new THREE.Color(LOOK.fog); sc.fog = new THREE.FogExp2(LOOK.fog, LOOK.fogD);
+  sc.background = gradeColor(LOOK.fog); sc.fog = new THREE.FogExp2(LOOK.fog, LOOK.fogD);
   const sun2 = addLights(sc);
   sc.add(makeGround(320));
 
-  const keep = {r:riverSamples.length, f:fadeTrees.length, c:colliders.length};
+  const keep = {r:riverSamples.length, f:fadeTrees.length, c:colliders.length, g:glints.length};
   const prevW = W; W = sc;
   // the dirt road
   const road = new THREE.CatmullRomCurve3(ROAD.map(([x, z]) => new THREE.Vector3(x, 0, z)), false, 'centripetal');
@@ -3169,9 +3370,12 @@ function buildScreen2(){
   for (let i = 0; i < 40; i++){ const k = Math.floor(rand()*roadPts.length), p = roadPts[k], q = roadPts[Math.min(k + 1, roadPts.length - 1)], tx = q.x - p.x, tz = q.z - p.z, l = Math.hypot(tx, tz) || 1, side = rand() < .5 ? -1 : 1, off = side*rr(3, 4.2); const x = p.x - tz/l*off, z = p.z + tx/l*off; if (!hides(x, z) || rand() < .3) (rand() < .5 ? flowerPatch : tuft)(x, z, 1); }
   W = prevW;
   riverSamples.length = keep.r; fadeTrees.length = keep.f; colliders.length = keep.c;
+  bakeStatic(sc);
+  for (const gl of glints.slice(keep.g)) gl.s2 = true;
 
   const cam = new THREE.PerspectiveCamera(30, innerWidth/innerHeight, .5, 300);
   const C2 = buildCart(); sc.add(C2.rig);
+  if (LITE){ C2.rig.traverse(o => { o.castShadow = false; }); C2.rig.add(softDisc(1.15, 1.2, 1.05), softDisc(.85, .75, -1.05)); }
   // pollen in the sun
   const mp = new Float32Array(140*3);
   for (let i = 0; i < 140; i++){ mp[i*3] = rr(-22, 22); mp[i*3+1] = rr(.5, 7); mp[i*3+2] = rr(-16, 14); }
@@ -3462,43 +3666,43 @@ function paintFace(cx, A, gal, ex){
 const MOOD = [
   {limit:3, speed:1.9, hop:.34,
    hello:["You're back! I told everyone you'd be back.", "Boss! We saved you a daisy."],
-   idle:["What if we pivot to sandwiches?", "I told the chickens our MRR. Crickets.", "Stealth mode. You can't see me.", "I put the fun in fundraising."],
-   happy:["Hehehe. Right there. That's the KPI.", "10 out of 10 pat. Would never churn.", "Careful, I'm billable.", "You pat, I ship. Deal?"],
+   idle:["What if we pivot to sandwiches?", "I told the chickens our sales numbers. Crickets.", "Secret launch. You can't see me.", "I offer free shipping. Emotionally."],
+   happy:["Hehehe. Right there. Add to cart.", "10 out of 10 pat. Would order again.", "Careful, I'm billable.", "You pat, I pack. Deal?"],
    angry:["Okay, that's scope creep.", "Hey! This is a workplace.", "I'm telling HR. Wait, I AM HR."],
    sulk:["Talk to my agent.", "I'm on a break. A long one."], sorry:["Fine, I forgive you. Buy me a snack."],
-   fish:["Did you just pull that out of the PIPELINE?", "Put it on the cap table!"]},
+   fish:["Is that one still in stock?", "Put it in the shop window!"]},
   {limit:1, speed:1.1, hop:.16,
    hello:["Oh. You're back. Good.", "Welcome back. Nothing is on fire."],
-   idle:["Inbox zero. Mind zero.", "No meetings today. Bliss.", "Default alive. Feels nice.", "I blocked my calendar to look at this tree."],
+   idle:["Inbox zero. Mind zero.", "No meetings today. Bliss.", "Everything is in stock. Feels nice.", "I blocked my calendar to look at this tree."],
    happy:["Mm. That was acceptable.", "Thank you. Back to deep work.", "Nice. Quiet. Efficient."],
    angry:["I was in deep work.", "That pat could have been an email.", "Please book a slot next time."],
-   sulk:["Do not disturb is on.", "I'm not mad. I'm async."], sorry:["We're good. Let's not do a retro about it."],
+   sulk:["Do not disturb is on.", "I'm not mad. I'm out of office."], sorry:["We're good. No refund needed."],
    fish:["Solid catch. No further notes.", "Patience. A real growth strategy."]},
   {limit:2, speed:1.6, hop:.26,
-   hello:["You returned! That's 100% retention!", "Welcome back. I logged your absence."],
-   idle:["I counted the daisies. Twice.", "This river has incredible throughput.", "Is this grass open source?", "Reading the changelog. Total page-turner."],
+   hello:["A returning visitor! My favorite metric!", "Welcome back. I logged your absence."],
+   idle:["I counted the daisies. Twice.", "This river delivers faster than we do.", "Is this grass organic? Asking for the label.", "Reading the return policy. Total page-turner."],
    happy:["Fun fact: pats raise morale by 23%. I made that up.", "Logging this one. Pat number {n}.", "Ooh, positive signal!"],
-   angry:["Error 429: too many pats.", "You broke my flow state!", "The pat limit is in the docs. Nobody reads the docs."],
-   sulk:["Rate limited. Try again later.", "I'm writing a strongly worded ticket."], sorry:["Rate limit reset. You may pat again."],
-   fish:["Ooh! Can I add that to the spreadsheet?", "Technically that's a data lake catch."]},
+   angry:["Pat limit reached. One per customer.", "You broke my flow state!", "The pat limit is in the fine print. Nobody reads the fine print."],
+   sulk:["Out of stock. Try again later.", "I'm writing a strongly worded review."], sorry:["Restocked. You may pat again."],
+   fish:["Ooh! Can I add that to the spreadsheet?", "Technically that's inventory."]},
   {limit:5, speed:2.5, hop:.42,
    hello:["YOU'RE BACK! WE'RE SO BACK!", "THE FOUNDER IS IN THE BUILDING!"],
-   idle:["Ship it! Whatever it is!", "Launch party at nine! AM!", "Big day. They're all big days!", "I believe in this bush."],
+   idle:["Launch it! Whatever it is!", "Launch party at nine! AM!", "Big day. They're all big days!", "I believe in this bush."],
    happy:["LET'S GOOO! Again!", "Best pat of the quarter!", "This is OUR year!", "Someone post about this!"],
    angry:["Okay okay, hydration break!", "Too much hype. I need a snack.", "Even I have limits. Wild, right?"],
    sulk:["Recharging… 12%…", "Do not hype me right now."], sorry:["Okay I'm back! What did I miss?!"],
-   fish:["FISH! FISH! FISH!", "That's going on the pitch deck!"]}
+   fish:["FISH! FISH! FISH!", "That's going on the homepage!"]}
 ];
 /* now and then a mascot gets the feels. [face, line] by personality */
 const FEELS = [
-  [['laugh', "Hahaha! “Quick call.” Good one."], ['laugh', "I just remembered our first logo. Hahaha!"], ['shy', "Stop looking at me. I'm in beta."], ['cry', "My best joke got one like. It was mine."]],
-  [['sleepy', "Zzz… async… standup… zzz"], ['shy', "Oh. You were watching. I was networking with a rock."], ['sleepy', "Zzz… per my last nap… zzz"], ['cry', "Someone booked a meeting over lunch."]],
-  [['shy', "D-don't open my browser tabs."], ['cry', "The staging server. It was so young."], ['laugh', "Haha. The comment said “temporary fix, 2019.”"], ['sleepy', "Zzz… semicolon… zzz"]],
-  [['cry', "I'm not crying. It's just… we got a signup."], ['laugh', "HAHAHA! WE HAVE A WAITLIST!"], ['cry', "Someone churned. I felt it in my chest."], ['shy', "You really read my launch post? All of it?"]]
+  [['laugh', "Hahaha! “Quick call.” Good one."], ['laugh', "I just remembered our first logo. Hahaha!"], ['shy', "Stop looking at me. I'm not launched yet."], ['cry', "My best joke got one like. It was mine."]],
+  [['sleepy', "Zzz… packing slips… zzz"], ['shy', "Oh. You were watching. I was networking with a rock."], ['sleepy', "Zzz… per my last nap… zzz"], ['cry', "Someone booked a meeting over lunch."]],
+  [['shy', "D-don't open my browser tabs."], ['cry', "The sample order. It was so young."], ['laugh', "Haha. The label said “temporary, 2019.”"], ['sleepy', "Zzz… barcode… zzz"]],
+  [['cry', "I'm not crying. It's just… we got an order."], ['laugh', "HAHAHA! WE SOLD OUT!"], ['cry', "Someone sent a return. I felt it in my chest."], ['shy', "You really read my About page? All of it?"]]
 ];
 const COMFORT = ["Sniff. Okay. I needed that.", "Thanks. Tell nobody.", "Better. You're a good founder.", "Okay. We ride at dawn."];
 const SHYPAT = ["Oh! Um. Thank you.", "Hehe. In front of everyone?", "I'm not blushing. It's my brand color."];
-const WAKEUP = ["Huh? I'm up! I was thinking!", "Mm? Is it demo day?"];
+const WAKEUP = ["Huh? I'm up! I was thinking!", "Mm? Is it launch day?"];
 function setFace3(g, ex = ''){   // swaps the drawing on the card
   if (!g.ready || (g.face || '') === ex) return; g.face = ex;
   if (!ex){ g.mat.map = g.tex; return; }
@@ -3653,28 +3857,43 @@ function updatePals(dt){
 }
 
 /* ================= fishing: walk to the river, cast, wait for the splash, reel it in ================= */
+/* the collection: only real catches count. Trash comes up too, gets a laugh, and never takes a slot */
 const FISH = [
-  {id:'laptop', n:'Old Laptop', s:'Still has 47 tabs open. One is playing music.', w:8, r:'Junk'},
-  {id:'duck', n:'Rubber Duck', s:'Fixed your bug just by listening.', w:5, r:'Junk'},
-  {id:'floppy', n:'final_v2_FINAL.ppt', s:'The only copy of the first pitch deck.', w:5, r:'Junk'},
-  {id:'brick', n:'Brick Phone', s:'One missed call from your first investor.', w:5, r:'Junk'},
-  {id:'mug', n:'Cold Coffee', s:'Poured at standup. Now it has a tenant.', w:5, r:'Junk'},
-  {id:'chair', n:'Office Chair', s:'Someone took “remote” very literally.', w:4, r:'Junk'},
-  {id:'bottle', n:'Message in a Bottle', s:'It says “just bumping this to the top.”', w:5, r:'Junk'},
-  {id:'swag', n:'Leftover Swag', s:'200 launch t-shirts. All size S.', w:4, r:'Junk'},
-  {id:'seed', n:'Seed Round', s:'Small, shiny, gone in 18 months.', w:5},
-  {id:'boot', n:'Bootstrap', s:'No investors. One boot. Full ownership.', w:5},
+  {id:'seed', n:'First Sale', s:'Tiny, shiny, and you still have the screenshot.', w:5},
   {id:'phish', n:'Phishing Email', s:'“Hi, it’s your CEO, buy gift cards.” Nope.', w:5},
   {id:'coldlead', n:'Cold Lead', s:'Frozen solid. Circle back in spring.', w:5},
-  {id:'bug', n:'Production Bug', s:'It’s not a bug. It’s a crayfish.', w:5},
-  {id:'herring', n:'Red Herring', s:'That one very loud feature request.', w:5},
+  {id:'bug', n:'Checkout Bug', s:'It’s not a bug. It’s a crayfish.', w:5},
+  {id:'herring', n:'Red Herring', s:'One loud comment. Ninety-nine happy customers.', w:5},
   {id:'scope', n:'Scope Creep', s:'It was a tiny fish when you started.', w:4},
-  {id:'runway', n:'Extra Runway', s:'Long, green, buys you three more months.', w:4},
-  {id:'angel', n:'Angel Investor', s:'Loves the vision. Wants a quick call.', w:3, r:'Rare'},
+  {id:'runway', n:'Cash Flow', s:'Long, green, and it keeps you afloat.', w:4},
+  {id:'puffer', n:'Price Puffer', s:'Was $49. Now $48.99. Hurry.', w:4},
+  {id:'angel', n:'Angel Customer', s:'Five stars, with photos. Asked for nothing.', w:3, r:'Rare'},
   {id:'koi', n:'Key Koi Indicator', s:'Your KKI is up and to the right.', w:3, r:'Rare'},
-  {id:'whale', n:'Whale Client', s:'Pays in net 90. Needs it by Friday.', w:2, r:'Rare'},
+  {id:'whale', n:'Wholesale Whale', s:'Wants 500 units. By Friday. Pays in net 90.', w:2, r:'Rare'},
   {id:'pmf', n:'Product-Market Fish', s:'Founders search for years. You used a worm.', w:1, r:'Legendary'}
 ];
+const TRASH = [
+  {id:'parcel', n:'Lost Parcel', s:'Tracking says delivered. Technically true.'},
+  {id:'trolley', n:'Abandoned Cart', s:'You sent three reminders. It ended up here.'},
+  {id:'boot', n:'Old Boot', s:'Fully bootstrapped. The other one got funding.'},
+  {id:'laptop', n:'Old Laptop', s:'Still has 47 tabs open. One is playing music.'},
+  {id:'duck', n:'Rubber Duck', s:'Heard all your problems. Judged none of them.'},
+  {id:'floppy', n:'logo_v9_FINAL', s:'The only copy of the first logo. In low res.'},
+  {id:'brick', n:'Brick Phone', s:'One missed call. It was your supplier.'},
+  {id:'mug', n:'Cold Coffee', s:'Poured at 8 AM. Now it has a tenant.'},
+  {id:'chair', n:'Office Chair', s:'Someone took “remote” very literally.'},
+  {id:'bottle', n:'Message in a Bottle', s:'It says “just bumping this to the top.”'},
+  {id:'swag', n:'Unsold Merch', s:'200 launch t-shirts. All size S.'},
+  {id:'bones', n:'Fish Bones', s:'Somebody got to this market first.'},
+  {id:'cables', n:'Ball of Cables', s:'Fits every phone you no longer own.'},
+  {id:'can', n:'Sad Tin Can', s:'Has been kicked down the road since Q1.'}
+].map(x => ({...x, junk:true}));
+const TRASH_ODDS = .4;   // two casts in five bring up trash
+let lastTrash = '';
+function drawCatch(){
+  if (Math.random() < TRASH_ODDS){ const pool = TRASH.filter(x => x.id !== lastTrash), f = pool[Math.floor(Math.random()*pool.length)]; lastTrash = f.id; return f; }   // never the same trash twice in a row
+  let r = Math.random()*FISH.reduce((a, f) => a + f.w, 0); return FISH.find(f => (r -= f.w) < 0) || FISH[0];
+}
 const FG = {on:false, phase:'', t:0};
 const fishBook = LS.get('fish', {});
 const catchEl = document.getElementById('catch');
@@ -3689,7 +3908,7 @@ const rod = (() => {
   const fish = new THREE.Sprite(new THREE.SpriteMaterial({transparent:true, depthTest:false, fog:false, toneMapped:false})); fish.visible = false; fish.renderOrder = 10; scene.add(fish);
   return {g, pole, tip, bob, ln, rip, fish};
 })();
-FISH.forEach(f => { f.img = `art/fish/${f.id}.webp`; });
+for (const f of [...FISH, ...TRASH]) f.img = `art/fish/${f.id}.webp`;
 const fishTex = {};
 const atRiver = () => riverDist(hero.position.x, hero.position.z) < RIVER_W/2 + 1.7;
 function startFishing(){
@@ -3698,7 +3917,7 @@ function startFishing(){
   let best = null, bd = 1e9; for (const s of riverSamples){ const q = (s.x - hero.position.x)**2 + (s.z - hero.position.z)**2; if (q < bd){ bd = q; best = s; } }
   const dx = best.x - hero.position.x, dz = best.z - hero.position.z, l = Math.hypot(dx, dz) || 1;
   FG.on = true; FG.rot = Math.atan2(dx, dz); FG.to = new THREE.Vector3(hero.position.x + dx/l*Math.max(l, 3), .1, hero.position.z + dz/l*Math.max(l, 3));
-  FISH.forEach(f => { fishTex[f.id] ||= (() => { const t = new THREE.TextureLoader().load(f.img); t.colorSpace = THREE.SRGBColorSpace; return t; })(); });
+  [...FISH, ...TRASH].forEach(f => { fishTex[f.id] ||= (() => { const t = new THREE.TextureLoader().load(f.img); t.colorSpace = THREE.SRGBColorSpace; return t; })(); });
   castLine();
 }
 function castLine(){ FG.phase = 'cast'; FG.t = 0; catchEl.classList.remove('on'); rod.g.visible = rod.bob.visible = rod.ln.visible = true; rod.fish.visible = false; sfx.whoosh(.5); showAct(true); }
@@ -3706,22 +3925,31 @@ function stopFishing(){ if (!FG.on) return; FG.on = false; FG.arm = 0; FG.phase 
 function reel(){
   if (!FG.on) return;
   if (FG.phase === 'bite'){
-    const tot = FISH.reduce((a, f) => a + f.w, 0); let r = Math.random()*tot; FG.fish = FISH.find(f => (r -= f.w) < 0) || FISH[0];
+    FG.fish = drawCatch();
     FG.phase = 'reel'; FG.t = 0; meT = .001; rod.fish.material.map = fishTex[FG.fish.id]; rod.fish.material.needsUpdate = true; rod.fish.visible = true;
     for (let i = 0; i < 9; i++) mark('drop', FG.to.x, .3, FG.to.z, .16 + Math.random()*.16, 3.4); noise(.35, 1400, .2); sfx.open(); showAct(true);
-  } else if (FG.phase === 'wait'){ say1(pick1(["Not yet. Good founders wait for the signal.", "Too early! Classic pre-launch jitters.", "Easy. It has to bite first."])); FG.next = Math.max(FG.next, FG.t + 1.2); }
+  } else if (FG.phase === 'wait'){ say1(pick1(["Not yet. Good founders know when to wait.", "Too early! Classic pre-launch jitters.", "Easy. It has to bite first."])); FG.next = Math.max(FG.next, FG.t + 1.2); }
 }
 /* Bính Nghê's own bubble in the garden */
 const meBub = document.createElement('div'); meBub.className = 'palb'; palBubbles.append(meBub); let meT = 0;
 function say1(t, kind = ''){ meBub.className = 'palb ' + kind; meBub.textContent = t; void meBub.offsetWidth; meBub.classList.add('on'); meT = kind === 'bite' ? 9 : 2 + t.length*.045; if (kind !== 'bite') sfx.blip(); }
 function showCatch(){
-  const f = FG.fish, was = fishBook[f.id] || 0; fishBook[f.id] = was + 1; LS.set('fish', fishBook);
-  const got = FISH.filter(x => fishBook[x.id]).length;
-  catchEl.innerHTML = `<div class="ptab">${ico('fish', 16)}${was ? 'Caught again' : 'New catch!'}</div><img src="${f.img}" alt=""><h4>${f.n}</h4>${f.r ? `<span class="crr${f.r === 'Junk' ? ' jk' : ''}">${f.r === 'Junk' ? 'Certified junk' : f.r}</span>` : ''}<p>${f.s}</p><div class="fdex" aria-label="${got} of ${FISH.length} found">${FISH.map(x => `<i class="${fishBook[x.id] ? 'got' : ''}"><u style="background-image:url(${x.img})"></u></i>`).join('')}</div><small>${got === FISH.length ? `All ${FISH.length} found. Go touch your roadmap.` : `${got} of ${FISH.length} found`}</small><div class="cbt"><button class="qb main sm" type="button" id="fAgain">Cast again</button><button class="qb ghost sm" type="button" id="fDone">Done</button></div>`;
-  catchEl.classList.add('on'); (f.r && f.r !== 'Junk' ? sfx.fanfare : sfx.pickChime)(); if (f.r === 'Legendary') cssConfetti(80);
+  const f = FG.fish, btns = `<div class="cbt"><button class="qb main sm" type="button" id="fAgain">Cast again</button><button class="qb ghost sm" type="button" id="fDone">Done</button></div>`;
+  catchEl.classList.toggle('junk', !!f.junk);
+  if (f.junk){   // trash: a laugh and a tidier river, nothing for the collection
+    const n = LS.get('trash', 0) + 1; LS.set('trash', n);
+    catchEl.innerHTML = `<div class="ptab">${ico('fish', 16)}Not a fish</div><img src="${f.img}" alt=""><h4>${f.n}</h4><span class="crr jk">Certified trash</span><p>${f.s}</p><small>${n === 1 ? 'Doesn’t count for your collection, but the river says thanks.' : `${n} pieces of trash pulled out. The river says thanks.`}</small>${btns}`;
+    noise(.2, 420, .1); tone(220, .22, 'triangle', .05, .6);
+  } else {
+    const was = fishBook[f.id] || 0; fishBook[f.id] = was + 1; LS.set('fish', fishBook);
+    const got = FISH.filter(x => fishBook[x.id]).length;
+    catchEl.innerHTML = `<div class="ptab">${ico('fish', 16)}${was ? 'Caught again' : 'New catch!'}</div><img src="${f.img}" alt=""><h4>${f.n}</h4>${f.r ? `<span class="crr">${f.r}</span>` : ''}<p>${f.s}</p><div class="fdex" aria-label="${got} of ${FISH.length} found">${FISH.map(x => `<i class="${fishBook[x.id] ? 'got' : ''}"><u style="background-image:url(${x.img})"></u></i>`).join('')}</div><small>${got === FISH.length ? `All ${FISH.length} found. Now go answer your emails.` : `${got} of ${FISH.length} found`}</small>${btns}`;
+    (f.r ? sfx.fanfare : sfx.pickChime)(); if (f.r === 'Legendary') cssConfetti(80);
+  }
+  catchEl.classList.add('on');
   document.getElementById('fAgain').onclick = castLine; document.getElementById('fDone').onclick = stopFishing;
   const g = pals.filter(x => x.ready && x.state !== 'sulk').sort((a, b) => Math.hypot(a.x - hero.position.x, a.z - hero.position.z) - Math.hypot(b.x - hero.position.x, b.z - hero.position.z))[0];
-  if (g && Math.hypot(g.x - hero.position.x, g.z - hero.position.z) < 9) { palSay(g, f.r === 'Junk' ? pick1(["We could sell that. Vintage.", "Is that a company asset?", "Put it back. It has feelings."]) : pick1(g.mood.fish), 'joy'); if (g.state === 'idle' || g.state === 'walk'){ g.state = 'happy'; g.T = 2.2; setFace3(g, f.r === 'Junk' ? 'laugh' : 'happy'); } }
+  if (g && Math.hypot(g.x - hero.position.x, g.z - hero.position.z) < 9) { palSay(g, f.junk ? pick1(["We could sell that. Vintage.", "Is that a company asset?", "Put it back. It has feelings."]) : pick1(g.mood.fish), 'joy'); if (g.state === 'idle' || g.state === 'walk'){ g.state = 'happy'; g.T = 2.2; setFace3(g, f.junk ? 'laugh' : 'happy'); } }
 }
 /* both arms reach for the rod: turn each arm bone until it points where we want */
 const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _dir = new THREE.Vector3(), _q1 = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _q3 = new THREE.Quaternion(), GRIP = new THREE.Vector3(), PALM = .1;
@@ -3760,7 +3988,7 @@ function updateFishing(dt){
     if (T > FG.next){ FG.phase = 'bite'; FG.t = 0; FG.rip = 0; say1('!', 'bite'); tone(880, .12, 'square', .05, 1.4); tone(1175, .16, 'square', .05, 1.3, .1); noise(.2, 1500, .16); for (let i = 0; i < 5; i++) mark('drop', B.x, .2, B.z, .16, 2.6); showAct(true); }
   } else if (FG.phase === 'bite'){
     B.copy(FG.to); B.y = -.12 + Math.sin(T*26)*.07; B.x += Math.sin(T*19)*.09; bend = 1.05 + Math.sin(T*22)*.05; if (T % .4 < dt) FG.rip = 0;
-    if (T > 2.1){ meT = .01; FG.phase = 'wait'; FG.t = 0; FG.next = 2 + Math.random()*2.4; FG.nib = .8; say1(pick1(["It got away. Classic enterprise lead.", "Ghosted. By a fish.", "Lost it. We'll call it a learning."])); sfx.close(); showAct(true); }
+    if (T > 2.1){ meT = .01; FG.phase = 'wait'; FG.t = 0; FG.next = 2 + Math.random()*2.4; FG.nib = .8; say1(pick1(["It got away. Like a cart at checkout.", "Ghosted. By a fish.", "Lost it. We'll call it a learning."])); sfx.close(); showAct(true); }
   } else if (FG.phase === 'reel'){
     const k = Math.min(T/.95, 1); bend = .5 - Math.sin(k*Math.PI)*.5; _hand.set(hero.position.x, 4.4, hero.position.z);
     rod.fish.position.lerpVectors(FG.to, _hand, k*k*(3 - 2*k)); rod.fish.position.y += Math.sin(k*Math.PI)*2.4; rod.fish.scale.setScalar(.7 + k*1.1); rod.fish.material.rotation = Math.sin(T*16)*.35*(1 - k); B.copy(rod.fish.position);
@@ -3805,6 +4033,15 @@ function placeAct(){
 })();
 syncPals();
 
+/* everything on screen 1 that never moves becomes a few big pieces */
+for (const s of swayers) if (s.lantern) bakeLocal(s.o);
+bakeLocal(banner);
+bakeStatic(scene, [hero, ambient.g, rod.g, rod.bob, banner, ...swayers.filter(s => s.lantern || s.tree).map(s => s.o)]);
+if (LITE) hero.add(softDisc(.95, .85));
+if (fadeTrees[0]){   // have the see-through variant ready, so the first walk behind a tree doesn't stutter
+  const warm = new THREE.Mesh(fadeTrees[0].fill.geometry, fadeTrees[0].fade); scene.add(warm); try { renderer.compile(scene, camera); } catch {} warm.removeFromParent();
+}
+
 /* ================= loop ================= */
 function resize(){
   const w = innerWidth, h = innerHeight;
@@ -3839,6 +4076,7 @@ function animateWorld(dt){
   }
   banner.rotation.x = Math.sin(t*1.3)*.05; banner.rotation.y = 0;
   for (const gl of glints){
+    if (!!gl.s2 !== (active === 2)) continue;
     const burst = .55 + .45*Math.max(0, Math.sin(t*.7 + gl.ph));         // swim, glide, swim
     gl.t = ((gl.t + gl.dir*gl.speed*burst*dt/gl.len) % 1 + 1) % 1;
     const q = gl.curve.getPointAt(gl.t), tg = gl.curve.getTangentAt(gl.t), off = gl.off + Math.sin(t*.9 + gl.ph)*.35;
@@ -3906,8 +4144,8 @@ function update(dt){
     const goal = hide ? .28 : 1;
     if (Math.abs(tr.f - goal) < .005) continue;
     tr.f += (goal - tr.f) * (1 - Math.exp(-dt*8));
-    for (const m of tr.mats){ m.opacity = tr.f; m.depthWrite = tr.f > .97; }
-    for (const o of tr.outlines) o.visible = tr.f > .9;
+    tr.fade.opacity = tr.f; tr.fade.depthWrite = tr.f > .97; tr.fill.material = tr.f > .985 ? tr.solid : tr.fade;
+    tr.line.visible = tr.f > .9;
   }
   // camera & sun follow
   camTarget.lerp(new THREE.Vector3(p.x, 0, p.z), 1 - Math.exp(-dt*5));
@@ -3937,11 +4175,23 @@ function placeHatch(){
   hatchEl.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -100%)`;
 }
 
-function frame(){
-  const dt = Math.min(clock.getDelta(), .05);
-  if (active === 2 && S2.built){ update2(dt); renderer.render(S2.scene, S2.camera); }
-  else { update(dt); renderer.render(scene, camera); }
+/* a device that can't hold about 45 frames a second gets a slightly softer picture instead of a slow one */
+const perf = {sum:0, n:0, rest:90, min:Math.min(devicePixelRatio, LITE ? .8 : 1)};
+function tune(ms){
+  if (ms > 250 || busy || document.hidden){ perf.sum = perf.n = 0; return; }
+  if (perf.rest > 0){ perf.rest--; return; }
+  perf.sum += ms; if (++perf.n < 45) return;
+  const avg = perf.sum/perf.n; perf.sum = perf.n = 0;
+  if (avg > 22 && pixelRatio > perf.min + .01){ pixelRatio = Math.max(perf.min, pixelRatio*(avg > 34 ? .75 : .87)); renderer.setPixelRatio(pixelRatio); resize(); perf.rest = 45; }
+}
+let lastFrame = 0, frameNo = 0;
+function frame(now){
   requestAnimationFrame(frame);
+  if (LITE && now - lastFrame < 12) return;   // 60 a second is plenty on a 120 Hz phone
+  tune(now - lastFrame); lastFrame = now; frameNo++;
+  const dt = Math.min(clock.getDelta(), .05), draw = !(LITE && jOpen && frameNo % 4);   // the journal covers the scene on a phone
+  if (active === 2 && S2.built){ update2(dt); if (draw) renderer.render(S2.scene, S2.camera); }
+  else { update(dt); if (draw) renderer.render(scene, camera); }
 }
 
 // draw the sign text once the brand font is ready

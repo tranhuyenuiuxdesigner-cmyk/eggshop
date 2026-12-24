@@ -2335,11 +2335,15 @@ async function tryHatch(){
   document.body.classList.remove('hatching'); S2.zoomGoal = 0; quizEl.classList.add('in');
   if (r === 'net') toast(NET_MSG); else openJournal('out', {after:finishQuiz, empty:packKeys().length > 0});
 }
-async function refreshPacks(){
+// asks Polar about every known key again. A key that was rotated in the Polar portal is dead, so its eggs must not be counted next to the new key's
+let packsAt = 0;
+async function refreshPacks(except = ''){
   if (DEMO_SHOP) return;
-  for (const k of packKeys()){ const r = await checkKey(k); if (r.ok) setPack(k, r.left); else if (r.why !== 'net') setPack(k, 0); }
+  packsAt = Date.now();
+  await Promise.all(packKeys().filter(k => k !== except && keyLeft(k) > 0).map(async k => { const r = await checkKey(k); if (spending) return; if (r.ok) setPack(k, r.left); else if (r.why !== 'net') setPack(k, 0); }));
 }
 setTimeout(refreshPacks, 2500);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - packsAt > 5000) refreshPacks(); });   // back from the Polar portal
 const freeEl = document.getElementById('freeN');
 function syncEggs(){ freeEl.textContent = eggsLeft(); document.getElementById('freeT').textContent = packLeft() > 0 ? 'Eggs left' : 'Free egg today'; }
 syncEggs();
@@ -3049,7 +3053,7 @@ async function fetchKey(){
       const left = k => k.limit_usage == null ? 999 : k.limit_usage - k.usage;
       // a buyer may still hold an older key: wait a little for the new one before settling for that
       key = good.find(k => !known.has(k.key) && Date.parse(k.created_at) > t0 - 600000) || (Date.now() - t0 > 15000 ? good[0] : null);
-      if (key){ good.forEach(k => setPack(k.key, left(k))); setKey(key.key); syncEggs(); break; }
+      if (key){ good.forEach(k => setPack(k.key, left(k))); setKey(key.key); syncEggs(); refreshPacks(key.key); break; }
     } catch {}
   }
   if (claim !== run) return;
@@ -3101,7 +3105,7 @@ function bindKeyBox(){
     const key = (inp.value.match(/TETTA_EGG_[\w-]+/i) || [inp.value.trim()])[0];
     if (!key){ say('Paste your key first.'); return; }
     if (DEMO_SHOP){ msg.classList.remove('err'); msg.textContent = 'Keys work in the live game. This preview uses a demo checkout.'; return; }
-    go.disabled = true; const r = await checkKey(key); go.disabled = false;
+    go.disabled = true; const r = await checkKey(key); if (r.ok) await refreshPacks(key); go.disabled = false;
     if (!r.ok){ say(r.why === 'net' ? NET_MSG : "I can't find that key. Check that you copied all of it."); return; }
     setPack(key, r.left);
     if (r.left <= 0){ say('All 10 eggs from this key are hatched.'); return; }

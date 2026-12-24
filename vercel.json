@@ -5,14 +5,14 @@
   "outputDirectory": ".",
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "eggshop-psi.vercel.app"
         }
       ],
-      "destination": "https://the-egg-shop.vercel.app/:path*",
+      "destination": "https://the-egg-shop.vercel.app/$1",
       "permanent": true
     }
   ],

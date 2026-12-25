@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://the-egg-shop.vercel.app/sitemap.xml
+Sitemap: https://the-egg-store.pages.dev/sitemap.xml
